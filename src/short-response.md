@@ -15,12 +15,13 @@ For example, a `Song` and a `MediaItem` have an inheritance relationship because
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. A `Car` class and an `Engine` class have a composition relationship because a car can have multiple engines.
+2. A `Dog` class and an `Animal` class have an inheritance relationship because a Dog is a type of Animal.
+3. A `Classroom` class and an `Student` class have a composition relationship because a classroom can hold many students.
+4. A `Rectangle` class and an `Shape` class have an inheritance relationship because a rectangle is a shape.
+5. A `Computer` class and an `Cpu` class have a composition relationship because a Computer could have more than one CPUs.
+6. A `Manager` class and an `Employee` class have an inheritance relationship because a Manager is a still an employee.
+
 
 ---
 
@@ -32,7 +33,31 @@ In your own words, explain what polymorphism means and why it is useful. Use the
 
 ### Response 2
 
-Your response...
+**Polymorphism** is when different **objects** share the same **interface**, but this same interface can be implemented differently in each object. This can be useful as you can **reuse** a method an object has, even if the method code was **modified**. 
+
+```js
+   const example = () => {
+
+  const song = new Song("Bohemian Rhapsody", 354, "Queen");
+  const podcast = new Podcast("Tech Talk", 2400, "Jane Smith", 42);
+  const audiobook = new Audiobook("The Great Gatsby", 32400, "F. Scott Fitzgerald", "Jake Gyllenhaal");
+
+  const mediaLibrary = [song, podcast, audiobook]; 
+
+  mediaLibrary.forEach(media => {
+    console.log(media.play()); // Each object invoke play() even though each method return a diffent output
+  }); 
+
+example()
+/*
+Output: 
+Playing: Bohemian Rhapsody by Queen 
+Playing: Tech Talk with host Jane Smith, Episode 42 
+Playing: The Great Gatsby by F. Scott Fitzgerald, narrated by Jake Gyllenhaal
+*/
+```
+
+
 
 ---
 
@@ -46,6 +71,21 @@ b) Give an example of when you would want to use a static property or method ins
 
 ### Response 3
 
-a) Your response...
+a) An **instance property** is a data **characteristic** of a object created from a class. A **static property**, however, is a data property that is **connected** to all objects that **inherit** the properties from a class. While an instance keeps its value to that one instance, a static property **shares** its data with all instances.
 
-b) Your response...
+b) An example of a static property is a list of `User` accounts; you can have access to all accounts made.
+
+```js
+
+class User {
+  static allUser = [] // contain all acounts
+  #password;
+  
+  constructor(name, password) {
+    this.name = name;
+    this.#password = password;
+
+    User.allUser.push(this); // push accounts details to the static property
+   }   
+  }
+```
